@@ -85,5 +85,13 @@ build_texinfo() {
     log "  Installing texinfo..."
     logged_make "${LOGS}/texinfo-install.log" install DESTDIR="${dest}"
 
+    # Configure found the build host's Perl. On Solaris, SSTperl owns
+    # the interpreter under the Sunstorm prefix.
+    local script
+    for script in texi2any pod2texi; do
+        sed -i "1s|^#!.*[ /]perl$|#!${PREFIX}/bin/perl|" "${dest}${PREFIX}/bin/${script}" || return 1
+        test "$(head -n 1 "${dest}${PREFIX}/bin/${script}")" = "#!${PREFIX}/bin/perl" || return 1
+    done
+
     pkg_staging "${PKG_CODE}" "${VERSION}" "${dest}" "${PACKAGES_DIR}/texinfo"
 }
