@@ -1,7 +1,7 @@
 PKG_CODE="SSTtxinf"
 VERSION="7.3"
 URL="https://ftpmirror.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz"
-SHA256=""
+SHA256="51f74eb0f51cfa9873b85264dfdd5d46e8957ec95b88f0fb762f63d9e164c72e"
 
 # texinfo is primarily Perl scripts.  Cross-compile to produce SPARC
 # install-info binary; Perl scripts are architecture-independent.
